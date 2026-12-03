@@ -1,0 +1,11 @@
+:root {
+  --font-family: "Jersey 25", sans-serif;
+  --second-family: "Fira Sans", sans-serif;
+  --third-family: "Roboto", sans-serif;
+  --font3: "SF Pro Text", sans-serif;
+}
+
+$font-primary: var(--font-family);
+$font-secondary: var(--second-family);
+$font-tertiary: var(--third-family);
+$font-sf: var(--font3);

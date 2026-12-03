@@ -1,0 +1,16 @@
+{
+  "name": "BasketDraft",
+  "integrations": {
+    "capacitor": {},
+    "cordova": {}
+  },
+  "type": "angular",
+  "serve": {
+    "browser": false,
+    "browserOptions": {
+      "watch": true
+    },
+    "port": 8100,
+    "host": "localhost"
+  }
+}

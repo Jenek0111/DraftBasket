@@ -1,0 +1,84 @@
+<div class="my-team">
+
+  <h1 class="my-team__title">TEAM</h1>
+
+  @if (loading()) {
+    <p class="my-team__loading">Loading...</p>
+  } @else if (!team()) {
+    <p class="my-team__empty">You are not in any team.</p>
+  } @else {
+
+    <!-- Team Card -->
+    <div class="my-team__card">
+      <div class="my-team__card-top">
+        @if (team()!.avatar) {
+          <img class="my-team__team-avatar" [src]="team()!.avatar" [alt]="team()!.name" />
+        } @else {
+          <div class="my-team__team-avatar my-team__team-avatar--placeholder">
+            {{ team()!.name.charAt(0) }}
+          </div>
+        }
+        <div class="my-team__card-info">
+          <h2 class="my-team__team-name">{{ team()!.name }}</h2>
+          <p class="my-team__team-desc">{{ team()!.description }}</p>
+        </div>
+      </div>
+      <div class="my-team__score-row">
+        <svg class="my-team__trophy" width="18" height="18" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22.3671 4.05L24.1446 0H2.81544L4.59287 4.05H0L3.05717 11.2995C3.32253 11.9236 3.74751 12.475 4.29369 12.904C4.83987 13.333 5.49005 13.626 6.18544 13.7565L9.10042 14.31L9.92515 16.2H7.79224V20.25H6.76844L4.3938 27H22.5662L20.1916 20.25H19.1678V16.2H17.0349L17.8596 14.3235L20.7888 13.7565C21.4816 13.6239 22.1289 13.33 22.6724 12.9011C23.216 12.4723 23.6388 11.9219 23.9028 11.2995L26.96 4.05H22.3671Z" fill="#F0B103"/>
+        </svg>
+        <span class="my-team__score">{{ team()!.score }}</span>
+      </div>
+    </div>
+
+    <!-- Location / Tag row -->
+    <div class="my-team__meta-row">
+      <div class="my-team__meta-cell">
+        <span class="my-team__meta-label">Location</span>
+        <span class="my-team__meta-value">{{ team()!.location || 'N/A' }}</span>
+      </div>
+      <div class="my-team__meta-divider"></div>
+      <div class="my-team__meta-cell">
+        <span class="my-team__meta-label">Tag</span>
+        <span class="my-team__meta-value">{{ team()!.tag }}</span>
+      </div>
+    </div>
+
+    <!-- Members header -->
+    <div class="my-team__members-header">
+      <div class="my-team__members-count">
+        <span class="my-team__members-label">Members</span>
+        <span class="my-team__members-num">{{ team()!.memberIds.length }}/{{ team()!.maxMembers }}</span>
+      </div>
+      <button class="my-team__leave-btn" (click)="leave()">Leave</button>
+      <button class="my-team__search-btn" (click)="goSearch()">
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M29.5798 27.4634L21.5041 19.3877C23.3797 16.9737 24.2646 13.9356 23.9787 10.892C23.6928 7.84842 22.2576 5.02825 19.9654 3.00573C17.6731 0.983213 14.6961 -0.0895583 11.6406 0.00586037C8.58516 0.101279 5.68092 1.35771 3.51932 3.51932C1.35771 5.68092 0.101279 8.58516 0.00586037 11.6406C-0.0895583 14.6961 0.983213 17.6731 3.00573 19.9654C5.02825 22.2576 7.84842 23.6928 10.892 23.9787C13.9356 24.2646 16.9737 23.3797 19.3877 21.5041L27.4634 29.5798C27.7457 29.8525 28.1238 30.0034 28.5162 29.9999C28.9087 29.9965 29.2841 29.8391 29.5616 29.5616C29.8391 29.2841 29.9965 28.9087 29.9999 28.5162C30.0034 28.1238 29.8525 27.7457 29.5798 27.4634ZM3.07639 12.0571C3.07639 10.2809 3.6031 8.54453 4.58991 7.06767C5.57672 5.59081 6.97931 4.43973 8.62031 3.76001C10.2613 3.08028 12.067 2.90243 13.8091 3.24895C15.5512 3.59548 17.1514 4.4508 18.4073 5.70677C19.6633 6.96274 20.5186 8.56294 20.8652 10.305C21.2117 12.0471 21.0338 13.8528 20.3541 15.4938C19.6744 17.1348 18.5233 18.5374 17.0465 19.5242C15.5696 20.511 13.8333 21.0377 12.0571 21.0377C9.67604 21.0351 7.39329 20.0881 5.70966 18.4045C4.02602 16.7208 3.07901 14.4381 3.07639 12.0571Z" fill="black" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Member list -->
+    <div class="my-team__members">
+      @for (m of members(); track m.username) {
+        <div class="my-team__member">
+          <div class="my-team__member-num" [style.background]="numBgColor(m.index)">
+            <span class="my-team__member-num-inner" [style.background]="numColor(m.index)">{{ m.index }}</span>
+          </div>
+          @if (m.avatarUrl) {
+            <img class="my-team__member-avatar" [src]="m.avatarUrl" [alt]="m.displayName" />
+          } @else {
+            <div class="my-team__member-avatar my-team__member-avatar--placeholder">
+              <svg width="22" height="26" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 26.6667C32.8898 26.6667 39.2857 20.6971 39.2857 13.3333C39.2857 5.96954 32.8898 0 25 0C17.1102 0 10.7143 5.96954 10.7143 13.3333C10.7143 20.6971 17.1102 26.6667 25 26.6667Z" fill="currentColor"/>
+                <path d="M49.6232 45.1773L48.87 43.768C46.6535 39.6306 43.2464 36.151 39.0304 33.719C34.8144 31.2871 29.9562 29.999 25 29.999C20.0438 29.999 15.1856 31.2871 10.9696 33.719C6.7536 36.151 3.34648 39.6306 1.13 43.768L0.376787 45.1756C0.128614 45.6385 -0.000403268 46.149 9.46888e-07 46.6666V56.6666C9.46888e-07 57.5507 0.376276 58.3985 1.04605 59.0237C1.71582 59.6488 2.62423 60 3.57143 60H46.4286C47.3758 60 48.2842 59.6488 48.954 59.0237C49.6237 58.3985 50 57.5507 50 56.6666V46.6666C50.0001 46.1496 49.8711 45.6397 49.6232 45.1773Z" fill="currentColor"/>
+              </svg>
+            </div>
+          }
+          <span class="my-team__member-name">{{ m.displayName }}</span>
+        </div>
+      }
+    </div>
+
+  }
+</div>

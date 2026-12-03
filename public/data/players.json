@@ -1,0 +1,303 @@
+[
+  {
+    "username": "marat",
+    "info": {
+      "name": "Marat Hyrlia",
+      "height": "6'2\"",
+      "age": 24,
+      "weight": "195 lbs",
+      "position": "Point Guard"
+    },
+    "physical": {
+      "speed": 82,
+      "stamina": 78,
+      "strength": 70,
+      "jump": 75
+    },
+    "gameStats": {
+      "pointsPerGame": 18.4,
+      "rebounds": 4.2,
+      "assists": 7.1,
+      "blocks": 0.8,
+      "shootingPercentage": "46%",
+      "firePower": 88
+    },
+    "trophies": 3
+  },
+  {
+    "username": "alex",
+    "info": {
+      "name": "Alex Player",
+      "height": "6'5\"",
+      "age": 22,
+      "weight": "210 lbs",
+      "position": "Small Forward"
+    },
+    "physical": {
+      "speed": 75,
+      "stamina": 80,
+      "strength": 77,
+      "jump": 79
+    },
+    "gameStats": {
+      "pointsPerGame": 21.0,
+      "rebounds": 6.5,
+      "assists": 3.2,
+      "blocks": 1.1,
+      "shootingPercentage": "49%",
+      "firePower": 91
+    },
+    "trophies": 5
+  },
+  {
+    "username": "jordan",
+    "info": {
+      "name": "Jordan Cole",
+      "height": "6'6\"",
+      "age": 26,
+      "weight": "215 lbs",
+      "position": "Shooting Guard"
+    },
+    "physical": {
+      "speed": 91,
+      "stamina": 88,
+      "strength": 74,
+      "jump": 95
+    },
+    "gameStats": {
+      "pointsPerGame": 30.1,
+      "rebounds": 6.2,
+      "assists": 5.4,
+      "blocks": 0.9,
+      "shootingPercentage": "51%",
+      "firePower": 97
+    },
+    "trophies": 7
+  },
+  {
+    "username": "dmitry",
+    "info": {
+      "name": "Dmitry Volkov",
+      "height": "7'0\"",
+      "age": 28,
+      "weight": "255 lbs",
+      "position": "Center"
+    },
+    "physical": {
+      "speed": 58,
+      "stamina": 72,
+      "strength": 95,
+      "jump": 68
+    },
+    "gameStats": {
+      "pointsPerGame": 14.2,
+      "rebounds": 12.8,
+      "assists": 1.5,
+      "blocks": 3.2,
+      "shootingPercentage": "62%",
+      "firePower": 79
+    },
+    "trophies": 2
+  },
+  {
+    "username": "kenji",
+    "info": {
+      "name": "Kenji Tanaka",
+      "height": "6'0\"",
+      "age": 21,
+      "weight": "175 lbs",
+      "position": "Point Guard"
+    },
+    "physical": {
+      "speed": 97,
+      "stamina": 90,
+      "strength": 60,
+      "jump": 82
+    },
+    "gameStats": {
+      "pointsPerGame": 16.7,
+      "rebounds": 3.1,
+      "assists": 10.3,
+      "blocks": 0.3,
+      "shootingPercentage": "44%",
+      "firePower": 85
+    },
+    "trophies": 4
+  },
+  {
+    "username": "marcus",
+    "info": {
+      "name": "Marcus Bell",
+      "height": "6'8\"",
+      "age": 25,
+      "weight": "230 lbs",
+      "position": "Power Forward"
+    },
+    "physical": {
+      "speed": 70,
+      "stamina": 83,
+      "strength": 88,
+      "jump": 77
+    },
+    "gameStats": {
+      "pointsPerGame": 19.3,
+      "rebounds": 9.7,
+      "assists": 2.8,
+      "blocks": 1.8,
+      "shootingPercentage": "53%",
+      "firePower": 86
+    },
+    "trophies": 6
+  },
+  {
+    "username": "ivan",
+    "info": {
+      "name": "Ivan Petrov",
+      "height": "6'3\"",
+      "age": 23,
+      "weight": "200 lbs",
+      "position": "Small Forward"
+    },
+    "physical": {
+      "speed": 78,
+      "stamina": 76,
+      "strength": 80,
+      "jump": 73
+    },
+    "gameStats": {
+      "pointsPerGame": 17.5,
+      "rebounds": 5.9,
+      "assists": 3.7,
+      "blocks": 1.2,
+      "shootingPercentage": "48%",
+      "firePower": 80
+    },
+    "trophies": 3
+  },
+  {
+    "username": "tyrese",
+    "info": {
+      "name": "Tyrese Holt",
+      "height": "6'4\"",
+      "age": 20,
+      "weight": "190 lbs",
+      "position": "Shooting Guard"
+    },
+    "physical": {
+      "speed": 89,
+      "stamina": 85,
+      "strength": 68,
+      "jump": 88
+    },
+    "gameStats": {
+      "pointsPerGame": 22.8,
+      "rebounds": 4.4,
+      "assists": 4.1,
+      "blocks": 0.6,
+      "shootingPercentage": "47%",
+      "firePower": 90
+    },
+    "trophies": 5
+  },
+  {
+    "username": "nikita",
+    "info": {
+      "name": "Nikita Sorokin",
+      "height": "6'9\"",
+      "age": 27,
+      "weight": "240 lbs",
+      "position": "Center"
+    },
+    "physical": {
+      "speed": 62,
+      "stamina": 70,
+      "strength": 92,
+      "jump": 65
+    },
+    "gameStats": {
+      "pointsPerGame": 12.1,
+      "rebounds": 14.3,
+      "assists": 1.2,
+      "blocks": 4.1,
+      "shootingPercentage": "58%",
+      "firePower": 76
+    },
+    "trophies": 2
+  },
+  {
+    "username": "carlos",
+    "info": {
+      "name": "Carlos Reyes",
+      "height": "6'1\"",
+      "age": 22,
+      "weight": "180 lbs",
+      "position": "Point Guard"
+    },
+    "physical": {
+      "speed": 93,
+      "stamina": 87,
+      "strength": 63,
+      "jump": 80
+    },
+    "gameStats": {
+      "pointsPerGame": 15.9,
+      "rebounds": 3.5,
+      "assists": 9.2,
+      "blocks": 0.4,
+      "shootingPercentage": "43%",
+      "firePower": 83
+    },
+    "trophies": 4
+  },
+  {
+    "username": "darius",
+    "info": {
+      "name": "Darius Webb",
+      "height": "6'7\"",
+      "age": 29,
+      "weight": "225 lbs",
+      "position": "Power Forward"
+    },
+    "physical": {
+      "speed": 72,
+      "stamina": 79,
+      "strength": 85,
+      "jump": 71
+    },
+    "gameStats": {
+      "pointsPerGame": 20.4,
+      "rebounds": 8.8,
+      "assists": 3.3,
+      "blocks": 2.0,
+      "shootingPercentage": "55%",
+      "firePower": 87
+    },
+    "trophies": 6
+  },
+  {
+    "username": "felix",
+    "info": {
+      "name": "Felix Okafor",
+      "height": "6'10\"",
+      "age": 24,
+      "weight": "248 lbs",
+      "position": "Center"
+    },
+    "physical": {
+      "speed": 60,
+      "stamina": 74,
+      "strength": 94,
+      "jump": 70
+    },
+    "gameStats": {
+      "pointsPerGame": 13.6,
+      "rebounds": 13.1,
+      "assists": 1.8,
+      "blocks": 3.7,
+      "shootingPercentage": "60%",
+      "firePower": 78
+    },
+    "trophies": 3
+  }
+]
+

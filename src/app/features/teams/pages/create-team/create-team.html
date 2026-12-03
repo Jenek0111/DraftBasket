@@ -1,0 +1,73 @@
+<div class="ct">
+
+    <div class="ct__bg"></div>
+  <div class="ct__card">
+    <div class="ct__header">CREATE YOUR TEAM</div>
+
+    <!-- Title -->
+    <div class="ct__row">
+      <span class="ct__label">Title</span>
+      <input
+        class="ct__input"
+        type="text"
+        [(ngModel)]="name"
+        placeholder=""
+        maxlength="40"
+      />
+    </div>
+
+    <!-- Symbol -->
+    <div class="ct__row">
+      <span class="ct__label">Symbol</span>
+      <div class="ct__avatar" (click)="pickAvatar()">
+        @if (avatarPreview()) {
+          <img class="ct__avatar-img" [src]="avatarPreview()" alt="avatar" />
+        } @else {
+          <div class="ct__avatar-placeholder">
+            <svg width="28" height="32" viewBox="0 0 50 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M25 26.6667C32.8898 26.6667 39.2857 20.6971 39.2857 13.3333C39.2857 5.96954 32.8898 0 25 0C17.1102 0 10.7143 5.96954 10.7143 13.3333C10.7143 20.6971 17.1102 26.6667 25 26.6667Z" fill="rgba(255,255,255,0.5)"/>
+              <path d="M49.6232 45.1773L48.87 43.768C46.6535 39.6306 43.2464 36.151 39.0304 33.719C34.8144 31.2871 29.9562 29.999 25 29.999C20.0438 29.999 15.1856 31.2871 10.9696 33.719C6.7536 36.151 3.34648 39.6306 1.13 43.768L0.376787 45.1756C0.128614 45.6385 -0.000403268 46.149 9.46888e-07 46.6666V56.6666C9.46888e-07 57.5507 0.376276 58.3985 1.04605 59.0237C1.71582 59.6488 2.62423 60 3.57143 60H46.4286C47.3758 60 48.2842 59.6488 48.954 59.0237C49.6237 58.3985 50 57.5507 50 56.6666V46.6666C50.0001 46.1496 49.8711 45.6397 49.6232 45.1773Z" fill="rgba(255,255,255,0.5)"/>
+            </svg>
+          </div>
+        }
+      </div>
+      <button class="ct__view-btn" (click)="pickAvatar()">View</button>
+    </div>
+
+    <!-- Description -->
+    <div class="ct__col">
+      <span class="ct__label ct__label--block">Description</span>
+      <textarea
+        class="ct__desc"
+        [(ngModel)]="description"
+        maxlength="300"
+      ></textarea>
+    </div>
+
+    <!-- Location -->
+    <div class="ct__row ct__row--location">
+      <span class="ct__label">Location</span>
+      <div class="ct__select-wrap">
+        <select class="ct__select" [(ngModel)]="location">
+          <option value="" disabled selected></option>
+          @for (city of cities; track city) {
+            <option [value]="city">{{ city }}</option>
+          }
+        </select>
+        <svg class="ct__select-arrow" width="26" height="30" viewBox="0 0 26 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8.12487 1.90735e-06L17.8751 1.90735e-06C18.3061 1.90735e-06 18.7195 0.158035 19.0242 0.439339C19.329 0.720642 19.5002 1.10217 19.5002 1.5L19.5002 16.5L24.3753 16.5C24.6967 16.5 25.0108 16.588 25.2779 16.7529C25.5451 16.9177 25.7534 17.1519 25.8763 17.426C25.9993 17.7 26.0315 18.0016 25.9688 18.2925C25.9061 18.5834 25.7514 18.8507 25.5242 19.0605L14.1489 29.5604C13.9981 29.6998 13.819 29.8103 13.6218 29.8858C13.4247 29.9612 13.2134 30 13 30C12.7866 30 12.5753 29.9612 12.3782 29.8858C12.181 29.8103 12.0019 29.6998 11.8511 29.5604L0.475792 19.0605C0.248596 18.8507 0.0938803 18.5834 0.0312064 18.2925C-0.0314676 18.0016 0.000713593 17.7 0.123681 17.426C0.246648 17.1519 0.45488 16.9177 0.722053 16.7529C0.989226 16.588 1.30334 16.5 1.6247 16.5H6.49983L6.49983 1.5C6.49983 1.10217 6.67104 0.720642 6.97579 0.439339C7.28055 0.158035 7.69388 1.90735e-06 8.12487 1.90735e-06Z" fill="white" />
+        </svg>
+      </div>
+    </div>
+
+    @if (error()) {
+      <p class="ct__error">{{ error() }}</p>
+    }
+  </div>
+
+  <button class="ct__submit" (click)="submit()" [disabled]="submitting()">
+    {{ submitting() ? 'CREATING...' : 'CREATE TEAM' }}
+  </button>
+
+  <input #fileInput type="file" accept="image/*" style="display:none" (change)="onFileSelected($event)" />
+</div>

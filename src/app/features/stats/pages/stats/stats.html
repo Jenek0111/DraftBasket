@@ -1,0 +1,92 @@
+<div class="stats">
+
+  <h1 class="stats__title">STATISTICS</h1>
+
+  @if (player(); as p) {
+
+    <div class="stats__wrapper">
+      <!-- Box 1: Player Information -->
+      <section class="stats__box stats__box--top">
+      <h2 class="stats__section-title stats__section-title--center">PLAYER INFORMATION</h2>
+      <div class="stats__row">
+        <span class="stats__label">Name:</span>
+        <span class="stats__value">{{ p.info.name }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Height:</span>
+        <span class="stats__value">{{ p.info.height }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Age:</span>
+        <span class="stats__value">{{ p.info.age }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Weight:</span>
+        <span class="stats__value">{{ p.info.weight }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Position:</span>
+        <span class="stats__value">{{ p.info.position }}</span>
+      </div>
+    </section>
+
+    <!-- Box 2: Physical + Game Stats -->
+    <section class="stats__box stats__box--bottom">
+      <h2 class="stats__section-title">PHYSICAL ATTRIBUTES</h2>
+      <div class="stats__row">
+        <span class="stats__label">Speed</span>
+        <span class="stats__value">{{ p.physical.speed }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Stamina</span>
+        <span class="stats__value">{{ p.physical.stamina }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Strength</span>
+        <span class="stats__value">{{ p.physical.strength }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Jump</span>
+        <span class="stats__value">{{ p.physical.jump }}</span>
+      </div>
+
+      <h2 class="stats__section-title">GAME STATISTICS</h2>
+      <div class="stats__row">
+        <span class="stats__label">Points Per Game</span>
+        <span class="stats__value">{{ p.gameStats.pointsPerGame }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Rebounds</span>
+        <span class="stats__value">{{ p.gameStats.rebounds }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Assists</span>
+        <span class="stats__value">{{ p.gameStats.assists }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Blocks</span>
+        <span class="stats__value">{{ p.gameStats.blocks }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Shooting Percentage</span>
+        <span class="stats__value">{{ p.gameStats.shootingPercentage }}</span>
+      </div>
+      <div class="stats__row">
+        <span class="stats__label">Fire Power</span>
+        <span class="stats__value">{{ p.gameStats.firePower }}</span>
+      </div>
+    </section>
+    </div>
+
+  } @else if (loading()) {
+    <div class="stats__empty">
+      <p>Loading...</p>
+    </div>
+  } @else {
+    <div class="stats__empty">
+      <p>No stats found for <strong>{{ currentUsername() }}</strong>.</p>
+      <p>Add this player to players.json to see their statistics.</p>
+    </div>
+  }
+
+</div>

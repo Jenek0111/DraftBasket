@@ -1,0 +1,31 @@
+<div class="login-form">
+  <app-button label="START DRAFT" [disabled]="true" />
+
+  <form [formGroup]="form" (ngSubmit)="onNext()" class="form-fields">
+    <div class="field">
+      <input
+        class="field__input"
+        type="text"
+        formControlName="username"
+        placeholder="EMAIL"
+        autocomplete="username"
+      />
+    </div>
+
+    <div class="field">
+      <input
+        class="field__input"
+        type="password"
+        formControlName="password"
+        placeholder="PASSWORD"
+        autocomplete="current-password"
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <app-button label="NEXT" type="submit" />
+  </form>
+</div>

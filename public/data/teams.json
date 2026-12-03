@@ -1,0 +1,44 @@
+[
+  {
+    "id": "json-team-001",
+    "name": "DANGER STREET",
+    "tag": "#DNGR",
+    "avatar": "/images/scala.png",
+    "description": "Welcome to the \"DANGER STREET\" team! Be sure to stay active in competitive matches. Have a great game!",
+    "location": "Ukraine",
+    "rating": 85,
+    "maxMembers": 15,
+    "memberIds": ["marat", "alex"],
+    "score": 3690,
+    "createdBy": "marat",
+    "createdAt": 1714000000000
+  },
+  {
+    "id": "json-team-002",
+    "name": "OUTSIDERS",
+    "tag": "#OUT",
+    "avatar": "/images/outsiders.png",
+    "description": "Welcome to the \"OUTSIDERS\" team! Be sure to stay active in competitive matches. Have a great game!",
+    "location": "Ukraine",
+    "rating": 60,
+    "maxMembers": 15,
+    "memberIds": ["alex"],
+    "score": 2871,
+    "createdBy": "alex",
+    "createdAt": 1714000100000
+  },
+  {
+    "id": "json-team-003",
+    "name": "FIREPOWER",
+    "tag": "#FIRE",
+    "avatar": "/images/scala.png",
+    "description": "Welcome to the \"FIREPOWER\" team! Be sure to stay active in competitive matches. Have a great game!",
+    "location": "Ukraine",
+    "rating": 78,
+    "maxMembers": 15,
+    "memberIds": ["darius", "felix"],
+    "score": 3250,
+    "createdBy": "darius",
+    "createdAt": 1714000200000
+  }
+]

@@ -1,0 +1,24 @@
+/* You can add global styles to this file, and also import other style files */
+@use 'styles/typography' as *;
+
+/* Local fonts via @fontsource */
+@import '@fontsource/jersey-25/400.css';
+@import '@fontsource/fira-sans/400.css';
+@import '@fontsource/fira-sans/600.css';
+@import '@fontsource/fira-sans/700.css';
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/700.css';
+body {
+    background-image: url('/images/bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+p {
+    color: white;
+}

@@ -1,0 +1,78 @@
+<div class="chat">
+
+  <!-- ── Header ── -->
+  <div class="chat__header">
+    <div class="chat__header-left">
+      @if (team()?.avatar) {
+        <img class="chat__team-avatar" [src]="team()!.avatar" [alt]="team()!.name" />
+      } @else {
+        <div class="chat__team-avatar chat__team-avatar--placeholder">
+          {{ team()?.name?.charAt(0) ?? '?' }}
+        </div>
+      }
+      <div class="chat__header-info">
+        <span class="chat__team-name">{{ team()?.name ?? 'NO TEAM' }}</span>
+        <div class="chat__participants">
+          <svg width="18" height="14" viewBox="0 0 25 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24.875 14.37C24.3492 13.2041 23.5293 12.2224 22.5096 11.5377C21.4898 10.8531 20.3118 10.4933 19.1111 10.5H17C15.7969 10.4972 14.6175 10.8612 13.5973 11.55C14.1648 12.1822 14.6381 12.9059 15 13.695C15.1817 14.0968 15.2766 14.5378 15.2778 14.985V21H23.6111C23.9792 20.9988 24.3318 20.8404 24.592 20.5594C24.8523 20.2783 24.9989 19.8974 25 19.5V14.985C25 14.7726 24.9574 14.5628 24.875 14.37Z" fill="rgba(255,255,255,0.6)"/>
+            <path d="M8.00588 10.5H5.8831C4.68507 10.4957 3.51014 10.8559 2.49281 11.5392C1.47548 12.2225 0.656889 13.2015 0.130757 14.3639C0.0427901 14.5624 -0.00191744 14.78 6.3041e-05 15V19.5C6.3041e-05 19.8979 0.146392 20.2794 0.406858 20.5607C0.667325 20.842 1.02059 21 1.38895 21H13.8889V14.9895C13.8909 14.7729 13.8462 14.5587 13.7582 14.3639C13.2321 13.2015 12.4135 12.2225 11.3962 11.5392C10.3788 10.8559 9.2039 10.4957 8.00588 10.5Z" fill="rgba(255,255,255,0.6)"/>
+            <path d="M6.94449 9C9.24567 9 11.1111 6.98528 11.1111 4.5C11.1111 2.01472 9.24567 0 6.94449 0C4.64331 0 2.77783 2.01472 2.77783 4.5C2.77783 6.98528 4.64331 9 6.94449 9Z" fill="rgba(255,255,255,0.6)"/>
+            <path d="M18.0556 9C20.3568 9 22.2222 6.98528 22.2222 4.5C22.2222 2.01472 20.3568 0 18.0556 0C15.7544 0 13.8889 2.01472 13.8889 4.5C13.8889 6.98528 15.7544 9 18.0556 9Z" fill="rgba(255,255,255,0.6)"/>
+          </svg>
+          <span>Total number of participants {{ team()?.memberIds?.length ?? 0 }}/{{ team()?.maxMembers ?? 0 }}</span>
+        </div>
+      </div>
+    </div>
+    <button class="chat__back-btn" (click)="goBack()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── Messages ── -->
+  <div class="chat__messages" #msgList>
+    @if (loading()) {
+      <p class="chat__state">Loading...</p>
+    } @else if (!team()) {
+      <p class="chat__state">Вступи в команду, чтобы общаться в чате</p>
+    } @else if (messages().length === 0) {
+      <p class="chat__state">Сообщений пока нет. Начни переписку!</p>
+    } @else {
+      @for (msg of messages(); track msg.id) {
+        @if (msg.username === 'system') {
+          <div class="chat__system-msg">
+            <span class="chat__system-icon">⚔️</span>
+            <span class="chat__system-text">{{ msg.text }}</span>
+          </div>
+        } @else {
+          <div class="chat__msg-wrap" [class.chat__msg-wrap--own]="isOwn(msg)">
+            @if (!isOwn(msg)) {
+              <span class="chat__author">{{ msg.nickname }}</span>
+            }
+            <div class="chat__bubble" [class.chat__bubble--own]="isOwn(msg)">
+              <span class="chat__text">{{ msg.text }}</span>
+              <span class="chat__time">{{ formatTime(msg.timestamp) }}</span>
+            </div>
+          </div>
+        }
+      }
+    }
+  </div>
+
+  <!-- ── Input ── -->
+  <div class="chat__input-bar">
+    <input
+      class="chat__input"
+      type="text"
+      placeholder="Напишите сообщение..."
+      [(ngModel)]="messageText"
+      (keydown.enter)="send()"
+      maxlength="500"
+    />
+    <button class="chat__send-btn" (click)="send()" [disabled]="sending()">
+      Message
+    </button>
+  </div>
+
+</div>

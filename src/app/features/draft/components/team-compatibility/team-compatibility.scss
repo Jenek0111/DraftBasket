@@ -1,0 +1,171 @@
+.compat {
+  border: 2px solid #f26605;
+  border-radius: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.compat__inner {
+  flex: 1;
+  padding: 12px 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compat__title {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 15px;
+  color: #1a1a1a;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.compat__overall {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.compat__overall-label {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 12px;
+  color: #555;
+}
+
+.compat__overall-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.compat__score {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 169%;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+/* ---- Bars (Defense / Offense) ---- */
+.compat__bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compat__bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.compat__bar-label {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #000;
+}
+
+.compat__dual {
+  display: flex;
+  gap: 4px;
+}
+
+.compat__track {
+  flex: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* Team A bar fills left → right */
+.compat__fill--a {
+  height: 100%;
+  background: #f26605;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* Team B bar — same direction and color as Team A */
+.compat__track--b {
+  /* no mirror */
+}
+
+.compat__fill--b {
+  height: 100%;
+  background: #f26605;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+/* ---- Team Synergy — wide bar at bottom ---- */
+.compat__synergy {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.compat__synergy-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compat__synergy-name {
+  font-family: var(--second-family);
+  font-weight: 600;
+  font-size: 12px;
+  color: #000;
+}
+
+.compat__synergy-pct {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 12px;
+  color: #555;
+}
+
+.compat__synergy-track {
+  height: 14px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.08);
+  display: flex;
+  overflow: hidden;
+}
+
+/* Team A fills from left — full width */
+.compat__synergy-fill--a {
+  height: 100%;
+  background: #f26605;
+  border-radius: 7px;
+  transition: width 0.5s ease;
+}
+
+/* ---- Footer ---- */
+.compat__footer {
+  border-radius: 0 0 12px 12px;
+  height: 41px;
+  background: #f26605;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 14px;
+  color: #fff;
+  letter-spacing: 0.5px;
+  flex-shrink: 0;
+}

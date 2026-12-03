@@ -1,0 +1,132 @@
+.matchup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Title bar + Team A share one bordered card */
+.matchup__top {
+  border: 2px solid #f26605;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+
+.matchup__title {
+  margin-bottom: -10px;
+  border-radius: 12px 12px 0 0;
+  height: 35px;
+  background: #9a9a9a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 169%;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* Team A (inside .matchup__top) */
+.matchup__team {
+  height: 80px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Team B standalone box */
+.matchup__bottom {
+  border: 2px solid #f26605;
+  border-radius: 12px;
+  height: 80px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.matchup__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.matchup__label {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 169%;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.matchup__rating {
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 169%;
+  letter-spacing: -0.02em;
+  color: #ff8c00;
+}
+
+.matchup__slots {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+}
+
+.matchup__slot {
+  border-radius: 6px;
+  width: 45px;
+  height: 45px;
+  background: rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.2);
+  flex: 1;
+  gap: 2px;
+  overflow: hidden;
+
+  &--filled {
+    background: rgba(242, 102, 5, 0.15);
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+.matchup__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+
+  &--placeholder {
+    background: rgba(255, 140, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-family);
+    font-size: 13px;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+}
+
+.matchup__player-name {
+  font-family: var(--second-family);
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px;
+}

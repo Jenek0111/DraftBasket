@@ -1,0 +1,7 @@
+<div class="login-page">
+  <app-login-form
+    [errorMessage]="errorMessage()"
+    (startDraft)="onStartDraft()"
+    (submitted)="onSubmit($event)"
+  />
+</div>

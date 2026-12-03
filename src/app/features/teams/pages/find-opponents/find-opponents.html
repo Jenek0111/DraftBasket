@@ -1,0 +1,61 @@
+<div class="search-teams">
+
+  <!-- Header -->
+  <div class="search-teams__header">
+    <button class="search-teams__back" onclick="history.back()">
+      <svg width="30" height="26" viewBox="0 0 30 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 8.12487V17.8751C30 18.3061 29.842 18.7195 29.5607 19.0242C29.2794 19.329 28.8978 19.5002 28.5 19.5002H13.5V24.3753C13.5 24.6967 13.412 25.0108 13.2471 25.2779C13.0823 25.5451 12.8481 25.7534 12.574 25.8763C12.3 25.9993 11.9984 26.0315 11.7075 25.9688C11.4166 25.9061 11.1493 25.7514 10.9395 25.5242L0.439552 14.1489C0.300205 13.9981 0.189662 13.819 0.114241 13.6218C0.03882 13.4247 0 13.2134 0 13C0 12.7866 0.03882 12.5753 0.114241 12.3782C0.189662 12.181 0.300205 12.0019 0.439552 11.8511L10.9395 0.475792C11.1493 0.248596 11.4166 0.0938803 11.7075 0.0312064C11.9984 -0.0314676 12.3 0.000713593 12.574 0.123681C12.8481 0.246648 13.0823 0.45488 13.2471 0.722053C13.412 0.989226 13.5 1.30334 13.5 1.6247V6.49983H28.5C28.8978 6.49983 29.2794 6.67104 29.5607 6.97579C29.842 7.28055 30 7.69388 30 8.12487Z" fill="white" />
+      </svg>
+    </button>
+    <h1 class="search-teams__title">FIND OPPONENTS</h1>
+  </div>
+
+  <!-- Search bar -->
+  <div class="search-teams__search-box">
+    <div class="search-teams__search-inner">
+      <input
+        class="search-teams__input"
+        type="text"
+        placeholder="Command name, command tag..."
+        [value]="searchQuery()"
+        (input)="searchQuery.set($any($event.target).value)"
+      />
+      <button class="search-teams__search-btn" (click)="onSearch()">Search</button>
+    </div>
+
+    <div class="search-teams__advanced" (click)="toggleAdvanced()">
+      <svg class="search-teams__mag" width="24" height="24" viewBox="0 0 68 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M67.0476 62.2504L48.7427 43.9454C52.9939 38.4737 54.9997 31.5873 54.3517 24.6885C53.7037 17.7898 50.4506 11.3974 45.2548 6.81299C40.059 2.22862 33.3112 -0.202999 26.3854 0.0132835C19.4597 0.229566 12.8768 3.07748 7.97712 7.97712C3.07748 12.8768 0.229566 19.4597 0.0132835 26.3854C-0.202999 33.3112 2.22862 40.059 6.81299 45.2548C11.3974 50.4506 17.7898 53.7037 24.6885 54.3517C31.5873 54.9997 38.4737 52.9939 43.9454 48.7427L62.2504 67.0476C62.8902 67.6656 63.7472 68.0076 64.6368 67.9999C65.5263 67.9921 66.3773 67.6353 67.0063 67.0063C67.6353 66.3773 67.9921 65.5263 67.9999 64.6368C68.0076 63.7472 67.6656 62.8902 67.0476 62.2504ZM6.97316 27.3293C6.97316 23.3033 8.16703 19.3676 10.4038 16.0201C12.6406 12.6725 15.8198 10.0634 19.5394 8.52268C23.259 6.98197 27.3519 6.57885 31.3006 7.3643C35.2493 8.14974 38.8765 10.0885 41.7233 12.9353C44.5702 15.7822 46.5089 19.4093 47.2944 23.358C48.0798 27.3068 47.6767 31.3997 46.136 35.1193C44.5953 38.8389 41.9862 42.0181 38.6386 44.2549C35.2911 46.4916 31.3554 47.6855 27.3293 47.6855C21.9324 47.6796 16.7581 45.533 12.9419 41.7168C9.12565 37.9005 6.97909 32.7263 6.97316 27.3293Z" fill="#222"/>
+      </svg>
+      <span class="search-teams__advanced-label">Advanced search</span>
+      <button class="search-teams__show-btn" (click)="$event.stopPropagation(); toggleAdvanced()">Show</button>
+    </div>
+  </div>
+
+  <!-- Teams list -->
+  <div class="search-teams__list">
+    @for (team of filteredTeams; track team.id) {
+      <app-team-card [team]="team" joinLabel="⚔ CONQUEST" (joined)="onConquest(team.id)" />
+    }
+
+    @if (filteredTeams.length === 0) {
+      <p class="search-teams__empty">No opponents found</p>
+    }
+  </div>
+
+</div>
+
+<!-- Error modal -->
+@if (errorMessage()) {
+  <div class="error-overlay" (click)="errorMessage.set(null)">
+    <div class="error-modal" (click)="$event.stopPropagation()">
+      <div class="error-modal__icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" fill="#ff4d4d"/>
+        </svg>
+      </div>
+      <p class="error-modal__text">{{ errorMessage() }}</p>
+      <button class="error-modal__btn" (click)="errorMessage.set(null)">OK</button>
+    </div>
+  </div>
+}

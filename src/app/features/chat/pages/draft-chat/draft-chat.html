@@ -1,0 +1,72 @@
+<div class="dchat">
+
+  <!-- ── Header ── -->
+  <div class="dchat__header">
+    <div class="dchat__header-left">
+      <div class="dchat__vs-block">
+        <span class="dchat__team-name dchat__team-name--a">{{ meta()?.team1Name ?? '…' }}</span>
+        <span class="dchat__vs">VS</span>
+        <span class="dchat__team-name dchat__team-name--b">{{ meta()?.team2Name ?? '…' }}</span>
+      </div>
+      <span class="dchat__ttl">
+        @if (!expired()) {
+          Чат активен ещё {{ daysLeft() }} дн.
+        }
+      </span>
+    </div>
+    <button class="dchat__back-btn" (click)="goBack()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ── State overlays ── -->
+  @if (expired()) {
+    <p class="dchat__state">Чат истёк и был удалён</p>
+  } @else if (notAllowed()) {
+    <p class="dchat__state">Ты не участник этого драфта</p>
+  } @else if (loading()) {
+    <p class="dchat__state">Загрузка...</p>
+  } @else {
+
+    <!-- ── Messages ── -->
+    <div class="dchat__messages" #msgList>
+      @if (messages().length === 0) {
+        <p class="dchat__empty">Сообщений пока нет. Первым напиши сопернику!</p>
+      } @else {
+        @for (msg of messages(); track msg.id) {
+          <div class="dchat__msg-wrap"
+               [class.dchat__msg-wrap--own]="isOwn(msg)"
+               [class.dchat__msg-wrap--ally]="!isOwn(msg) && isMyTeam(msg)"
+               [class.dchat__msg-wrap--enemy]="!isOwn(msg) && !isMyTeam(msg)">
+            @if (!isOwn(msg)) {
+              <span class="dchat__author" [class.dchat__author--enemy]="!isMyTeam(msg)">{{ msg.nickname }}</span>
+            }
+            <div class="dchat__bubble" [class.dchat__bubble--own]="isOwn(msg)">
+              <span class="dchat__text">{{ msg.text }}</span>
+              <span class="dchat__time">{{ formatTime(msg.timestamp) }}</span>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- ── Input ── -->
+    <div class="dchat__input-bar">
+      <input
+        class="dchat__input"
+        type="text"
+        placeholder="Написать сообщение..."
+        [(ngModel)]="messageText"
+        (keydown.enter)="send()"
+        maxlength="500"
+      />
+      <button class="dchat__send-btn" (click)="send()" [disabled]="sending()">
+        Message
+      </button>
+    </div>
+
+  }
+
+</div>

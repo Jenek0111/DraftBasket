@@ -1,0 +1,60 @@
+.kp__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kp__box {
+  border: 2px solid #f26605;
+  border-radius: 12px;
+  width: 160px;
+  height: 92px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  margin-left: 10px;
+}
+
+.kp__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 58px;
+}
+
+.kp__vs {
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d1a1f;
+  flex-shrink: 0;
+}
+
+.kp__name {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: #000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.kp__stats {
+  font-family: var(--second-family);
+  font-weight: 400;
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-align: center;
+  color: #555;
+  white-space: nowrap;
+}

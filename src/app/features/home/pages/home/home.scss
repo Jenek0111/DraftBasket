@@ -1,0 +1,89 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  padding: 24px 24px 32px;
+  box-sizing: border-box;
+}
+
+.home__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home__nav-btn {
+  display: block;
+  width: 100%;
+  height: 9vh;
+  padding: 20px 0;
+  backdrop-filter: blur(4px);
+  box-shadow: inset 0 0 68px 0 rgba(0, 0, 0, 0.05), inset 0 4px 4px 0 rgba(0, 0, 0, 0.15);
+  background: rgba(139, 139, 139, 0.03);
+  border: none;
+  border-radius: 25px;
+  border-bottom: 1px solid rgba(139, 139, 139, 0.3);
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 40px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+
+  &:hover, &:active {
+    color: #ffffff;
+    border-bottom-color: #ff8c00;
+  }
+}
+
+.home__players {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.home__player {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 90px;
+  background: rgba(139, 139, 139, 0.08);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.home__section {
+  display: flex;
+  gap: 12px;
+}
+
+.home__card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px 16px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-family);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-align: center;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home__card--wide {
+  flex: 1;
+  min-height: 120px;
+}

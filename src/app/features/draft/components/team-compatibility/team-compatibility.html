@@ -1,0 +1,53 @@
+<div class="compat">
+
+  <div class="compat__inner">
+    <h3 class="compat__title">TEAM COMPATIBILITY ANALYSIS</h3>
+
+    <div class="compat__overall">
+      <span class="compat__overall-label">Overall Team Score</span>
+      <div class="compat__overall-row">
+        <span class="compat__score">Team A: {{ data().scoreA }} pt</span>
+        <span class="compat__score">Team B: {{ data().scoreB }} pt</span>
+      </div>
+    </div>
+
+    <!-- Defense Strength & Offense Power — два бара -->
+    <div class="compat__bars">
+      @for (bar of data().bars; track bar.label) {
+        @if (!bar.isSynergy) {
+          <div class="compat__bar-item">
+            <span class="compat__bar-label">{{ bar.label }}</span>
+            <div class="compat__dual">
+              <div class="compat__track compat__track--a">
+                <div class="compat__fill compat__fill--a" [style.width.%]="bar.valueA"></div>
+              </div>
+              <div class="compat__track compat__track--b">
+                <div class="compat__fill compat__fill--b" [style.width.%]="bar.valueB"></div>
+              </div>
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+    <!-- Team Synergy — одна полоска на всю ширину (Team A) -->
+    @for (bar of data().bars; track bar.label) {
+      @if (bar.isSynergy) {
+        <div class="compat__synergy">
+          <div class="compat__synergy-labels">
+            <span class="compat__synergy-name">{{ bar.label }}</span>
+            <span class="compat__synergy-pct">{{ bar.valueA }}%</span>
+          </div>
+          <div class="compat__synergy-track">
+            <div class="compat__synergy-fill--a" [style.width.%]="bar.valueA"></div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="compat__footer">
+    TEAM A WIN RATE: {{ data().winRate }}%
+  </div>
+
+</div>

@@ -1,0 +1,74 @@
+<div class="settings">
+  <div class="settings__header">
+    <h2 class="settings__title">SETTINGS</h2>
+  </div>
+
+  <section class="settings__section">
+    <h3 class="settings__section-title">Profile</h3>
+
+    <div class="settings__profile">
+      <div class="settings__avatar-wrap" (click)="pickAvatar()">
+        @if (avatarUrl()) {
+          <img class="settings__avatar" [src]="avatarUrl()" alt="avatar" />
+        } @else {
+          <div class="settings__avatar settings__avatar--placeholder">
+            {{ currentUser().charAt(0).toUpperCase() }}
+          </div>
+        }
+        <div class="settings__avatar-overlay">
+          @if (uploading()) {
+            <span class="settings__avatar-hint">...</span>
+          } @else {
+            <span class="settings__avatar-hint">&#9998;</span>
+          }
+        </div>
+      </div>
+
+      <div class="settings__profile-info">
+        <span class="settings__username">{{ nickname() || currentUser() }}</span>
+        <span class="settings__subname">@{{ currentUser() }}</span>
+        <button class="settings__btn settings__btn--secondary" (click)="pickAvatar()" [disabled]="uploading()">
+          {{ uploading() ? 'UPLOADING...' : 'CHANGE PHOTO' }}
+        </button>
+      </div>
+    </div>
+
+    <input #fileInput type="file" accept="image/*" style="display:none" (change)="onFileSelected($event)" />
+  </section>
+
+  <section class="settings__section">
+    <h3 class="settings__section-title">Nickname</h3>
+    <div class="settings__nickname-row">
+      <input
+        class="settings__input"
+        type="text"
+        placeholder="Display name..."
+        [(ngModel)]="nicknameInput"
+        maxlength="30"
+      />
+      <button
+        class="settings__btn settings__btn--secondary"
+        (click)="saveNickname()"
+        [disabled]="savingNickname()"
+      >
+        {{ nicknameSaved() ? '✓ SAVED' : savingNickname() ? '...' : 'SAVE' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="settings__section">
+    <h3 class="settings__section-title">Trophies</h3>
+    <div class="settings__trophies">
+      <svg width="22" height="22" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22.3671 4.05L24.1446 0H2.81544L4.59287 4.05H0L3.05717 11.2995C3.32253 11.9236 3.74751 12.475 4.29369 12.904C4.83987 13.333 5.49005 13.626 6.18544 13.7565L9.10042 14.31L9.92515 16.2H7.79224V20.25H6.76844L4.3938 27H22.5662L20.1916 20.25H19.1678V16.2H17.0349L17.8596 14.3235L20.7888 13.7565C21.4816 13.6239 22.1289 13.33 22.6724 12.9011C23.216 12.4723 23.6388 11.9219 23.9028 11.2995L26.96 4.05H22.3671Z" fill="#F0B103"/>
+      </svg>
+      <span class="settings__trophies-count">{{ trophies() }}</span>
+    </div>
+  </section>
+
+  <section class="settings__section">
+    <button class="settings__btn settings__btn--danger" (click)="logout()">
+      LOG OUT
+    </button>
+  </section>
+</div>

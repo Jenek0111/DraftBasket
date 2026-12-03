@@ -1,0 +1,50 @@
+[
+  {
+    "username": "marat",
+    "info": {
+      "name": "Marat Hyrlia",
+      "height": "6'2\"",
+      "age": 24,
+      "weight": "195 lbs",
+      "position": "Point Guard"
+    },
+    "physical": {
+      "speed": 82,
+      "stamina": 78,
+      "strength": 70,
+      "jump": 75
+    },
+    "gameStats": {
+      "pointsPerGame": 18.4,
+      "rebounds": 4.2,
+      "assists": 7.1,
+      "blocks": 0.8,
+      "shootingPercentage": "46%",
+      "firePower": 88
+    }
+  },
+  {
+    "username": "alex",
+    "info": {
+      "name": "Alex Player",
+      "height": "6'5\"",
+      "age": 22,
+      "weight": "210 lbs",
+      "position": "Small Forward"
+    },
+    "physical": {
+      "speed": 75,
+      "stamina": 80,
+      "strength": 77,
+      "jump": 79
+    },
+    "gameStats": {
+      "pointsPerGame": 21.0,
+      "rebounds": 6.5,
+      "assists": 3.2,
+      "blocks": 1.1,
+      "shootingPercentage": "49%",
+      "firePower": 91
+    }
+  }
+]
