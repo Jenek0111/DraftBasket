@@ -46,7 +46,7 @@ ng serve --configuration production
 
 ---
 
-### 3. Android — через Android Studio (рекомендовано)
+### 3. Android - через Android Studio (рекомендовано)
 
 **Крок 1.** Збілдити Angular:
 
@@ -70,7 +70,7 @@ npx cap open android
 
 ---
 
-### 4. Android — напряму через CLI
+### 4. Android - напряму через CLI
 
 Потрібен підключений пристрій (USB Debugging увімкнено) або запущений емулятор:
 
@@ -92,7 +92,7 @@ npx cap run android --target <DEVICE_ID>
 
 ---
 
-### 5. Android — live-reload на пристрої
+### 5. Android - live-reload на пристрої
 
 Зміни одразу відображаються на пристрої без перезбірки:
 
