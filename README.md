@@ -22,7 +22,7 @@
 
 ### 1. Браузер (розробка)
 
-Найшвидший спосіб — live-reload у браузері:
+Найшвидший спосіб - live-reload у браузері:
 
 ```bash
 npm start
@@ -30,7 +30,7 @@ npm start
 ng serve
 ```
 
-Відкриється на `http://localhost:4200`. З автовідкриттям браузера:
+Відкриється на `http://localhost`. З автовідкриттям браузера:
 
 ```bash
 ng serve --open
@@ -66,7 +66,7 @@ npx cap sync android
 npx cap open android
 ```
 
-В Android Studio натиснути **Run ▶** — запустить на підключеному пристрої або емуляторі.
+В Android Studio натиснути **Run ▶** - запустить на підключеному пристрої або емуляторі.
 
 ---
 
